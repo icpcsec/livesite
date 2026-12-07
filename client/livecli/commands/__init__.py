@@ -69,6 +69,16 @@ def make_parser() -> argparse.ArgumentParser:
         '--no-upload', action='store_false', dest='upload',
         help='Do not upload scraped data')
 
+    domjudge_common_parser = argparse.ArgumentParser(add_help=False)
+    domjudge_common_parser.add_argument(
+        '--login-user',
+        help='Login user name (form login for domjudge, Basic Auth for domjudge-api)')
+    domjudge_common_parser.add_argument(
+        '--login-password',
+        help='Login password (form login for domjudge, Basic Auth for domjudge-api)')
+    domjudge_common_parser.add_argument(
+        '--extract-first-ac', action='store_true', help='Extract the first AC')
+
     scrape_parser = root_subparsers.add_parser('scrape')
     scrape_parser.set_defaults(handler=scrape.scrape_main)
     scrape_subparsers = scrape_parser.add_subparsers()
@@ -85,18 +95,14 @@ def make_parser() -> argparse.ArgumentParser:
     domestic_parser.add_argument('--min-team-id', type=int, help='Allowed minimum team id')
     domestic_parser.add_argument('--max-team-id', type=int, help='Allowed maximum team id')
 
-    domjudge_parser = scrape_subparsers.add_parser('domjudge', parents=[scrape_common_parser])
+    domjudge_parser = scrape_subparsers.add_parser(
+        'domjudge', parents=[scrape_common_parser, domjudge_common_parser])
     domjudge_parser.set_defaults(scraper_class=domjudge.DomjudgeScraper)
     domjudge_parser.add_argument('--login-url', help='Login URL')
-    domjudge_parser.add_argument('--login-user', help='Login user name')
-    domjudge_parser.add_argument('--login-password', help='Login password')
-    domjudge_parser.add_argument('--extract-first-ac', action='store_true', help='Extract the first AC')
 
-    domjudge_api_parser = scrape_subparsers.add_parser('domjudge-api', parents=[scrape_common_parser])
+    domjudge_api_parser = scrape_subparsers.add_parser(
+        'domjudge-api', parents=[scrape_common_parser, domjudge_common_parser])
     domjudge_api_parser.set_defaults(scraper_class=domjudge_api.DomjudgeApiScraper)
-    domjudge_api_parser.add_argument('--login-user', help='Login user name for Basic Auth')
-    domjudge_api_parser.add_argument('--login-password', help='Login password for Basic Auth')
-    domjudge_api_parser.add_argument('--extract-first-ac', action='store_true', help='Extract the first AC')
     domjudge_api_parser.add_argument('--public', action='store_true', help='Request public scoreboard (frozen view) even with credentials')
     domjudge_api_parser.add_argument(
         '--team-id-format',
