@@ -78,6 +78,15 @@ def make_parser() -> argparse.ArgumentParser:
         help='Login password (form login for domjudge, Basic Auth for domjudge-api)')
     domjudge_common_parser.add_argument(
         '--extract-first-ac', action='store_true', help='Extract the first AC')
+    domjudge_common_parser.add_argument(
+        '--team-id-format',
+        choices=list(domjudge.TEAM_ID_FORMATS),
+        default='colon-prefix',
+        help='How to extract the team ID. colon-prefix (default): "ID: Name" '
+             '(e.g. "01: TeamA"). team-prefix: "teamID" (e.g. "team01"). '
+             'domjudge-api parses the team name for both. domjudge parses the '
+             'displayed team name for colon-prefix, and the team external ID '
+             'for team-prefix (DOMjudge 9+ only).')
 
     scrape_parser = root_subparsers.add_parser('scrape')
     scrape_parser.set_defaults(handler=scrape.scrape_main)
@@ -104,12 +113,5 @@ def make_parser() -> argparse.ArgumentParser:
         'domjudge-api', parents=[scrape_common_parser, domjudge_common_parser])
     domjudge_api_parser.set_defaults(scraper_class=domjudge_api.DomjudgeApiScraper)
     domjudge_api_parser.add_argument('--public', action='store_true', help='Request public scoreboard (frozen view) even with credentials')
-    domjudge_api_parser.add_argument(
-        '--team-id-format',
-        choices=['colon-prefix', 'team-prefix'],
-        default='colon-prefix',
-        help='Format for extracting team ID from team name. '
-             'colon-prefix: "ID: Name" (e.g., "01: TeamA") (default). '
-             'team-prefix: "teamID" (e.g., "team01", "team123")')
 
     return root_parser
