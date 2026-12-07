@@ -37,6 +37,14 @@ TESTS = [
         'expected': 'golden/domjudge/final/expected.json',
         'args': {'extract_first_ac': True},
     },
+    {
+        'scraper': 'domjudge',
+        'name': 'frozen-v9',
+        'description': 'DOMjudge 9 frozen standings (data-team-id rows, team-prefix external IDs)',
+        'input': 'golden/domjudge/frozen-v9/input.html',
+        'expected': 'golden/domjudge/frozen-v9/expected.json',
+        'args': {'extract_first_ac': True, 'team_id_format': 'team-prefix'},
+    },
 
     # Domestic HTML scraper tests
     {
