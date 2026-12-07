@@ -1,0 +1,566 @@
+{
+  "entries": [
+    {
+      "penalty": 1054,
+      "problems": [
+        {
+          "attempts": 3,
+          "isFirst": false,
+          "penalty": 206,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 1,
+          "solved": false
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 14,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": true,
+          "penalty": 113,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 2,
+          "isFirst": true,
+          "penalty": 176,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": true,
+          "penalty": 63,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 17,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 2,
+          "isFirst": false,
+          "penalty": 208,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 1,
+          "solved": false
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 1,
+          "solved": false
+        },
+        {
+          "attempts": 2,
+          "isFirst": false,
+          "penalty": 47,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 110,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 1,
+          "solved": false
+        }
+      ],
+      "rank": 1,
+      "solved": 9,
+      "teamId": "45"
+    },
+    {
+      "penalty": 769,
+      "problems": [
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 75,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 0,
+          "solved": false
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 16,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 2,
+          "isFirst": false,
+          "penalty": 151,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 1,
+          "solved": false
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 103,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 13,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 226,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 1,
+          "solved": false
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 0,
+          "solved": false
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 24,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 141,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 2,
+          "solved": false
+        }
+      ],
+      "rank": 2,
+      "solved": 8,
+      "teamId": "16"
+    },
+    {
+      "penalty": 795,
+      "problems": [
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 89,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 1,
+          "solved": false
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 30,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 3,
+          "isFirst": false,
+          "penalty": 136,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 2,
+          "solved": false
+        },
+        {
+          "attempts": 2,
+          "isFirst": false,
+          "penalty": 161,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 10,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 185,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 4,
+          "solved": false
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 0,
+          "solved": false
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 15,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 2,
+          "isFirst": true,
+          "penalty": 89,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 0,
+          "solved": false
+        }
+      ],
+      "rank": 3,
+      "solved": 8,
+      "teamId": "48"
+    },
+    {
+      "penalty": 823,
+      "problems": [
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 78,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 0,
+          "solved": false
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 14,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 169,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 2,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 1,
+          "solved": false
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 107,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 10,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 204,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 1,
+          "solved": false
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 0,
+          "solved": false
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 25,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 3,
+          "isFirst": false,
+          "penalty": 176,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 1,
+          "solved": false
+        }
+      ],
+      "rank": 4,
+      "solved": 8,
+      "teamId": "18"
+    },
+    {
+      "penalty": 870,
+      "problems": [
+        {
+          "attempts": 3,
+          "isFirst": false,
+          "penalty": 79,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 2,
+          "solved": false
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 12,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 122,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 1,
+          "solved": false
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 110,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 11,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 187,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 1,
+          "solved": false
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 1,
+          "solved": false
+        },
+        {
+          "attempts": 1,
+          "isFirst": false,
+          "penalty": 17,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 5,
+          "isFirst": false,
+          "penalty": 212,
+          "pendings": 0,
+          "solved": true
+        },
+        {
+          "attempts": 0,
+          "isFirst": false,
+          "penalty": 0,
+          "pendings": 1,
+          "solved": false
+        }
+      ],
+      "rank": 5,
+      "solved": 8,
+      "teamId": "10"
+    }
+  ],
+  "problems": [
+    {
+      "color": "#FFB6C1",
+      "label": "A",
+      "name": "A"
+    },
+    {
+      "color": "#FDD835",
+      "label": "B",
+      "name": "B"
+    },
+    {
+      "color": "#81D4FA",
+      "label": "C",
+      "name": "C"
+    },
+    {
+      "color": "#FB8C00",
+      "label": "D",
+      "name": "D"
+    },
+    {
+      "color": "#FFFFFF",
+      "label": "E",
+      "name": "E"
+    },
+    {
+      "color": "#E53935",
+      "label": "F",
+      "name": "F"
+    },
+    {
+      "color": "#43A047",
+      "label": "G",
+      "name": "G"
+    },
+    {
+      "color": "#1E88E5",
+      "label": "H",
+      "name": "H"
+    },
+    {
+      "color": "#6A1B9A",
+      "label": "I",
+      "name": "I"
+    },
+    {
+      "color": "#D94E76",
+      "label": "J",
+      "name": "J"
+    },
+    {
+      "color": "#C8A2D6",
+      "label": "K",
+      "name": "K"
+    },
+    {
+      "color": "#C0C0C0",
+      "label": "L",
+      "name": "L"
+    },
+    {
+      "color": "#D4AF37",
+      "label": "M",
+      "name": "M"
+    }
+  ]
+}
