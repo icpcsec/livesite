@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import argparse
+import logging
 import re
 from typing import Any
 
@@ -36,6 +37,28 @@ _DEFAULT_COLORS = (
 )
 
 _LABEL_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
+TEAM_ID_FORMATS = {
+    'colon-prefix': '"ID: Name" (e.g. "01: TeamA")',
+    'team-prefix': '"teamID" (e.g. "team01")',
+}
+
+
+def parse_colon_prefix_id(text: str) -> str | None:
+    try:
+        return str(int(text.split(':', 1)[0], 10))
+    except ValueError:
+        return None
+
+
+def parse_team_prefix_id(text: str) -> str | None:
+    m = re.match(r'^team(\d+)', text, re.IGNORECASE)
+    return str(int(m.group(1), 10)) if m else None
+
+
+def _is_team_row(row: bs4.element.Tag) -> bool:
+    # DOMjudge 9+ marks team rows with data-team-id, older versions with id="team:N".
+    return 'data-team-id' in row.attrs or row.attrs.get('id', '').startswith('team:')
 
 
 class DomjudgeScraper(base.Scraper):
@@ -86,7 +109,9 @@ class DomjudgeScraper(base.Scraper):
         scoreboard_elem = doc.select('table.scoreboard')[0]
         last_rank = 1
         for team_elem in scoreboard_elem.select('tbody tr'):
-            if not team_elem.attrs.get('id', '').startswith('team:'):
+            if not _is_team_row(team_elem):
+                # Teams are grouped by category sort order, each group followed by a
+                # summary row. Only the first group is scraped.
                 break
             team_problems = []
             for problem_elem in team_elem.select('td.score_cell'):
@@ -121,9 +146,20 @@ class DomjudgeScraper(base.Scraper):
                 prefix = badge.get_text().strip()
                 assert name.startswith(prefix)
                 name = name[len(prefix):].strip()
-            try:
-                tid = str(int(name.split(':', 1)[0], 10))
-            except ValueError:
+            format_type = self._options.team_id_format
+            if format_type == 'team-prefix':
+                id_source = team_elem.attrs.get('data-team-external-id')
+                if id_source is None:
+                    raise Exception(
+                        '--team-id-format=team-prefix reads the team external ID, '
+                        'which the scoreboard HTML only has since DOMjudge 9')
+                tid = parse_team_prefix_id(id_source)
+            else:
+                id_source = name
+                tid = parse_colon_prefix_id(id_source)
+            if tid is None:
+                logging.warning('Skipping team "%s" - "%s" does not match %s format',
+                                name, id_source, TEAM_ID_FORMATS[format_type])
                 continue
             solved = int(team_elem.select('.scorenc')[0].get_text().strip())
             penalty = int(team_elem.select('.scorett')[0].get_text().strip())

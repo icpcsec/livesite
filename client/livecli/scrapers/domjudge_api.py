@@ -15,12 +15,12 @@
 import argparse
 import json
 import logging
-import re
 from typing import Any
 
 import requests
 
 from livecli.scrapers import base
+from livecli.scrapers import domjudge
 
 _DEFAULT_COLORS = (
     '#F44336',  # red
@@ -61,33 +61,6 @@ class DomjudgeApiScraper(base.Scraper):
             'teams': f'{base_url}/teams',
         }
 
-    def _extract_team_id(self, team_name: str) -> str | None:
-        """Extract team ID based on configured format.
-
-        Args:
-            team_name: Team name from DOMjudge teams endpoint
-
-        Returns:
-            Extracted team ID as string, or None if extraction fails
-        """
-        format_type = getattr(self._options, 'team_id_format', 'colon-prefix')
-
-        if format_type == 'colon-prefix':
-            # "01: TeamName" -> "1"
-            try:
-                return str(int(team_name.split(':', 1)[0], 10))
-            except (ValueError, IndexError):
-                return None
-
-        elif format_type == 'team-prefix':
-            # "team12" -> "12", "team03" -> "3"
-            match = re.match(r'^team(\d+)', team_name, re.IGNORECASE)
-            if match:
-                return str(int(match.group(1), 10))
-            return None
-
-        return None
-
     def scrape_impl(self, resources: dict[str, bytes]) -> dict[str, Any]:
         """Scrape DOMjudge contest data using the REST API.
 
@@ -120,12 +93,13 @@ class DomjudgeApiScraper(base.Scraper):
 
             # Extract team ID using configured format
             team_name = team_id_to_name.get(api_team_id, '')
-            team_id = self._extract_team_id(team_name)
+            format_type = self._options.team_id_format
+            parse = (domjudge.parse_team_prefix_id if format_type == 'team-prefix'
+                     else domjudge.parse_colon_prefix_id)
+            team_id = parse(team_name)
             if team_id is None:
-                format_type = getattr(self._options, 'team_id_format', 'colon-prefix')
-                expected_format = '"ID: Name"' if format_type == 'colon-prefix' else '"teamID"'
                 logging.warning('Skipping team %s (name: "%s") - does not match %s format',
-                                api_team_id, team_name, expected_format)
+                                api_team_id, team_name, domjudge.TEAM_ID_FORMATS[format_type])
                 continue
 
             team_problems = []
